@@ -1,0 +1,119 @@
+{
+ "CAISO/geothermal": {
+  "factors": {
+   "CISO": 1.0002
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "CAISO/hydro": {
+  "factors": {
+   "CISO": 0.9988
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "CAISO/solar": {
+  "factors": {
+   "CISO": 0.8855
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "CAISO/wind": {
+  "factors": {
+   "CISO": 0.7648
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "ERCOT/hydro": {
+  "factors": {
+   "ERCO": 0.9958
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "ERCOT/solar": {
+  "factors": {
+   "ERCO": 1.0014
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "ERCOT/wind": {
+  "factors": {
+   "ERCO": 0.9972
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "ISO-NE/hydro": {
+  "factors": {
+   "ISNE": 0.8718
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "ISO-NE/solar": {
+  "factors": {
+   "ISNE": 1.1315
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "ISO-NE/wind": {
+  "factors": {
+   "ISNE": 1.0948
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "NYISO/hydro": {
+  "factors": {
+   "NYIS": 0.9981
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "NYISO/wind": {
+  "factors": {
+   "NYIS": 0.998
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "SPP/hydro": {
+  "factors": {
+   "SWPP": 0.5487,
+   "SWPW": 0.4478
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "SPP/solar": {
+  "factors": {
+   "SWPP": 0.786,
+   "SWPW": 0.3395
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "SPP/wind": {
+  "factors": {
+   "SWPP": 0.9631,
+   "SWPW": 0.0321
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "MISO/wind": {
+  "factors": {
+   "MISO": 0.9985
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "MISO/solar": {
+  "factors": {
+   "MISO": 0.9999
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "BPA/hydro": {
+  "factors": {
+   "BPAT": 1.007
+  },
+  "at": "2026-12-26T16:16:13Z"
+ },
+ "BPA/wind": {
+  "factors": {
+   "BPAT": 0.9181
+  },
+  "at": "2026-12-26T16:16:13Z"
+ }
+}
