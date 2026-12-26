@@ -20,7 +20,7 @@ import requests
 
 from .common import (
     BA_GENERATION_CSV, CALIBRATION_JSON, EIA_HISTORY_CSV, FLOWS_CSV, FUELS, HOURS, METERED_CSV, PLANTS_GEOJSON,
-    PUBLIC_BA_GENERATION_CSV, RAW, USER_AGENT, download, eia_api_key,
+    EIA_USER_AGENT, PUBLIC_BA_GENERATION_CSV, RAW, download, eia_api_key,
 )
 
 API_URL = "https://api.eia.gov/v2/electricity/rto/fuel-type-data/data/"
@@ -53,7 +53,7 @@ def _get_page(params, offset, tries=5, url=API_URL):
     for attempt in range(tries):
         try:
             r = requests.get(url, params={**params, "offset": offset},
-                             headers={"User-Agent": USER_AGENT}, timeout=60)
+                             headers={"User-Agent": EIA_USER_AGENT}, timeout=60)
             if r.status_code not in RETRY_STATUS or attempt == tries - 1:
                 return r  # the caller reports a final error status
             problem = f"HTTP {r.status_code}"
@@ -362,10 +362,11 @@ def build():
 
     hours = window["utc"].drop_duplicates()
     latest = window[window["utc"] == hours.max()]
-    eia_end = window.loc[window["source"] == "eia", "utc"].max()
+    eia_end = window.loc[window["source"] == "eia", "utc"].max()  # NaT once EIA has been out for longer than the window
+    reach = "EIA has no hours in the window" if pd.isna(eia_end) else f"EIA reaches {eia_end:%m-%d %H:%M}"
     print(f"Source: {source}")
     print(f"{len(hours)} hours, {hours.min():%Y-%m-%d %H:%M} to {hours.max():%Y-%m-%d %H:%M} UTC, "
-          f"{window['ba'].nunique()} BAs; EIA reaches {eia_end:%m-%d %H:%M}, "
+          f"{window['ba'].nunique()} BAs; {reach}, "
           f"live BAs at the last hour: {sorted(latest['ba'].unique())}")
     print("Latest hour, GW:", (latest.groupby("fuel")["mw"].sum() / 1000).round(1).to_dict())
     return window, source

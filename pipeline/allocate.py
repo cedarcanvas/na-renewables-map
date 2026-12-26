@@ -264,7 +264,7 @@ def build(source="EIA-930", weather=None, totals_csv=BA_GENERATION_CSV, out=PLAN
         "modelled_cap": {fuel: [round(v) for v in arr] for fuel, arr in modelled_cap.items()},
         # Each region's own reported totals, for the region popups.
         "ba_totals": ba_totals(totals),
-        "eia_until": stamp(eia_until),
+        "eia_until": None if pd.isna(eia_until) else stamp(eia_until),  # null: no EIA hours in the window
         "live": live,
         "modelled": modelled,
         "metered": sorted(metered),

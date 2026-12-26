@@ -40,6 +40,10 @@ WEATHER_MAX_AGE_HOURS = 8
 WEATHER_DAILY_CALLS = 10_000
 
 USER_AGENT = "Mozilla/5.0 (na-renewables-map prototype)"
+# EIA's firewall has answered USER_AGENT with 403s since 2026-12-18, for the API and the bulk files
+# alike, so EIA requests and file downloads go out under requests' own name. SaskPower is the
+# other way round: it refuses this one and accepts USER_AGENT.
+EIA_USER_AGENT = requests.utils.default_user_agent()
 
 # Our fuel keys, and how each source names them.
 #   eia860: (energy source codes, prime mover codes to exclude)
@@ -109,7 +113,7 @@ def download(url, dest, force=False):
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    with requests.get(url, headers={"User-Agent": USER_AGENT}, stream=True, timeout=120) as r:
+    with requests.get(url, headers={"User-Agent": EIA_USER_AGENT}, stream=True, timeout=120) as r:
         r.raise_for_status()
         with open(tmp, "wb") as f:
             for chunk in r.iter_content(1 << 20):
@@ -119,7 +123,7 @@ def download(url, dest, force=False):
 
 
 def url_exists(url):
-    r = requests.head(url, headers={"User-Agent": USER_AGENT}, allow_redirects=False, timeout=30)
+    r = requests.head(url, headers={"User-Agent": EIA_USER_AGENT}, allow_redirects=False, timeout=30)
     return r.status_code == 200
 
 
